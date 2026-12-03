@@ -1,6 +1,7 @@
 /*
   This class manages all the nodes and the BST (Binary Search Tree) structure.
 */
+import java.util.ArrayList;
 
 public class ProductBST {
 
@@ -66,5 +67,46 @@ public class ProductBST {
         return;
       }
     }
+  }
+
+  public String getHighestRatedProduct() {
+    //Check to see if the tree is populated
+    if (root == null) {
+      return null;
+    }
+    //Start node reference at root
+    ProductNode current = root;
+    //Move to the rightmost node, which has the highest rating
+    while (current.right != null) {
+      current = current.right;
+    }
+    //Return the highest rated product's name
+    return current.getProductName();
+  }
+
+  public ArrayList<String> getTopProducts(int num) {
+    //Initialize a list of product names
+    ArrayList<String> products = new ArrayList<>();
+    //Recursively fill the list as needed
+    reverseInOrder(root, num, products);
+    //Return completed list
+    return products;
+  }
+
+  private void reverseInOrder(ProductNode current, int num, ArrayList<String> products) {
+    //Stop recursion if the node is empty or enough products are found
+    if (current == null || products.size() >= num) {
+      return;
+    }
+    //Recursively traverse the right subtree
+    reverseInOrder(current.right, num, products);
+    //Check if there are enough products
+    if (products.size() >= num) {
+      return;
+    }
+    //Add the current product's name
+    products.add(current.getProductName());
+    //Recursively traverse the left subtree
+    reverseInOrder(current.left, num, products);
   }
 }
