@@ -37,6 +37,39 @@ public class Main {
     System.out.println(tree.getTopProducts(num));
   }
 
+  public static void searchCommand(ProductBST tree, Scanner input) {
+    //Ask the user for the name of the product they are looking for
+    System.out.println("Please enter the name of the product you would like to search for.");
+    System.out.print("Enter here: ");
+    //Store the product name
+    String name = input.nextLine().trim();
+    //Search the tree for the product
+    ProductNode result = tree.searchByName(name);
+    //Display the product if it was found
+    if (result != null) {
+      System.out.println(result);
+    }
+    else {
+      //Notify the user that the product could not be found
+      System.out.println("No product named \"" + name + "\" was found.");
+    }
+  }
+
+  public static void rangeCommand(ProductBST tree, Scanner input) {
+    //Ask the user for the minimum rating
+    System.out.println("Please enter the minimum rating.");
+    System.out.print("Enter here: ");
+    //Store the minimum rating
+    double min = Double.parseDouble(input.nextLine().trim());
+    //Ask the user for the maximum rating
+    System.out.println("Please enter the maximum rating.");
+    System.out.print("Enter here: ");
+    //Store the maximum rating
+    double max = Double.parseDouble(input.nextLine().trim());
+    //Retrieve and display the products within the rating range
+    System.out.println(tree.getProductsInRange(min, max));
+  }
+
   public static void addProduct(ProductBST tree, Scanner input) {
     //Ask the user for the product name
     System.out.println("Please enter the name of the product you would like to add.");
@@ -69,10 +102,12 @@ public class Main {
         addProduct(tree, input);
         return true;
       case "search":
-        //Awaiting Person 2's method
+        //Call the method used to search for a product by name
+        searchCommand(tree, input);
         return true;
       case "range":
-        //Awaiting Person 2's method
+        //Call the method used to display products within a rating range
+        rangeCommand(tree, input);
         return true;
       case "highest":
         //Retrieve and display the highest rated product
@@ -110,6 +145,8 @@ public class Main {
     tree.insert(new ProductNode(30, "P2", "Mouse"));
     tree.insert(new ProductNode(70, "P3", "Keyboard"));
     tree.insert(new ProductNode(40, "P4", "Monitor"));
+    tree.insert(new ProductNode(20, "P5", "Projector"));
+    tree.insert(new ProductNode(80, "P6", "Headphones"));
     //Set running bool
     boolean running = true;
     //Keep the console running until running is set to false
